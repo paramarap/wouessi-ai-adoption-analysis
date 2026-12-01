@@ -4,4 +4,7 @@ __pycache__/
 *.duckdb
 data/raw/statcan/*.csv
 data/raw/canadabuys/*.csv
-.DS_Store.DS_Store
+docs/decisions.md
+docs/learnings.md
+docs/project_log.md
+.DS_Store

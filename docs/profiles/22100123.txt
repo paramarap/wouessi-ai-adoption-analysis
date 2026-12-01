@@ -1,0 +1,32 @@
+File: data/raw/statcan/22100123.csv
+Rows: 842
+Columns: 17
+
+Column summary
+REF_DATE                                                     nulls   0.0%  unique 3
+GEO                                                          nulls   0.0%  unique 1
+DGUID                                                        nulls   0.0%  unique 1
+North American Industry Classification System (NAICS)        nulls   0.0%  unique 106
+Size of enterprise                                           nulls   0.0%  unique 5
+Online orders received and purchases made for goods and serv nulls   0.0%  unique 2
+UOM                                                          nulls   0.0%  unique 1
+UOM_ID                                                       nulls   0.0%  unique 1
+SCALAR_FACTOR                                                nulls   0.0%  unique 1
+SCALAR_ID                                                    nulls   0.0%  unique 1
+VECTOR                                                       nulls   0.0%  unique 364
+COORDINATE                                                   nulls   0.0%  unique 364
+VALUE                                                        nulls   1.0%  unique 531
+STATUS                                                       nulls   0.0%  unique 6
+SYMBOL                                                       nulls 100.0%  unique 0
+TERMINATED                                                   nulls  97.6%  unique 1
+DECIMALS                                                     nulls   0.0%  unique 1
+
+STATUS counts
+STATUS
+C    348
+B    333
+A     91
+D     49
+E     13
+F      8
+Name: count, dtype: int64

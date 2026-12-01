@@ -1,0 +1,33 @@
+File: data/raw/statcan/33100823.csv
+Rows: 56280
+Columns: 17
+
+Column summary
+REF_DATE                                                     nulls   0.0%  unique 1
+GEO                                                          nulls   0.0%  unique 14
+DGUID                                                        nulls   0.0%  unique 14
+Business characteristics                                     nulls   0.0%  unique 67
+Challenges faced when adopting or incorporating technologies nulls   0.0%  unique 10
+Extent of the challenge                                      nulls   0.0%  unique 6
+UOM                                                          nulls   0.0%  unique 1
+UOM_ID                                                       nulls   0.0%  unique 1
+SCALAR_FACTOR                                                nulls   0.0%  unique 1
+SCALAR_ID                                                    nulls   0.0%  unique 1
+VECTOR                                                       nulls   0.0%  unique 56280
+COORDINATE                                                   nulls   0.0%  unique 56280
+VALUE                                                        nulls  23.5%  unique 785
+STATUS                                                       nulls   0.0%  unique 7
+SYMBOL                                                       nulls 100.0%  unique 0
+TERMINATED                                                   nulls 100.0%  unique 0
+DECIMALS                                                     nulls   0.0%  unique 1
+
+STATUS counts
+STATUS
+A     16630
+B      9660
+F      6757
+C      6599
+..     6480
+E      5637
+D      4517
+Name: count, dtype: int64

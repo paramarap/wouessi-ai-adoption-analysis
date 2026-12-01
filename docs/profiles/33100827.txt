@@ -1,0 +1,32 @@
+File: data/raw/statcan/33100827.csv
+Rows: 8442
+Columns: 16
+
+Column summary
+REF_DATE                                                     nulls   0.0%  unique 1
+GEO                                                          nulls   0.0%  unique 14
+DGUID                                                        nulls   0.0%  unique 14
+Business characteristics                                     nulls   0.0%  unique 67
+Changes made by business or organization when using artifici nulls   0.0%  unique 9
+UOM                                                          nulls   0.0%  unique 1
+UOM_ID                                                       nulls   0.0%  unique 1
+SCALAR_FACTOR                                                nulls   0.0%  unique 1
+SCALAR_ID                                                    nulls   0.0%  unique 1
+VECTOR                                                       nulls   0.0%  unique 8442
+COORDINATE                                                   nulls   0.0%  unique 8442
+VALUE                                                        nulls  40.0%  unique 481
+STATUS                                                       nulls   0.0%  unique 7
+SYMBOL                                                       nulls 100.0%  unique 0
+TERMINATED                                                   nulls 100.0%  unique 0
+DECIMALS                                                     nulls   0.0%  unique 1
+
+STATUS counts
+STATUS
+A     3213
+..    2142
+F     1239
+E      668
+D      440
+B      393
+C      347
+Name: count, dtype: int64

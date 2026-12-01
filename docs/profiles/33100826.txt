@@ -1,0 +1,32 @@
+File: data/raw/statcan/33100826.csv
+Rows: 6566
+Columns: 16
+
+Column summary
+REF_DATE                                                     nulls   0.0%  unique 1
+GEO                                                          nulls   0.0%  unique 14
+DGUID                                                        nulls   0.0%  unique 14
+Business characteristics                                     nulls   0.0%  unique 67
+Extent to which artificial intelligence (AI) has reduced tas nulls   0.0%  unique 7
+UOM                                                          nulls   0.0%  unique 1
+UOM_ID                                                       nulls   0.0%  unique 1
+SCALAR_FACTOR                                                nulls   0.0%  unique 1
+SCALAR_ID                                                    nulls   0.0%  unique 1
+VECTOR                                                       nulls   0.0%  unique 6566
+COORDINATE                                                   nulls   0.0%  unique 6566
+VALUE                                                        nulls  37.8%  unique 484
+STATUS                                                       nulls   0.0%  unique 7
+SYMBOL                                                       nulls 100.0%  unique 0
+TERMINATED                                                   nulls 100.0%  unique 0
+DECIMALS                                                     nulls   0.0%  unique 1
+
+STATUS counts
+STATUS
+A     2656
+..    1666
+F      818
+E      422
+C      365
+D      333
+B      306
+Name: count, dtype: int64

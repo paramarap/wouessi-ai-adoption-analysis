@@ -1,0 +1,32 @@
+File: data/raw/statcan/33101167.csv
+Rows: 18760
+Columns: 16
+
+Column summary
+REF_DATE                                                     nulls   0.0%  unique 1
+GEO                                                          nulls   0.0%  unique 14
+DGUID                                                        nulls   0.0%  unique 14
+Business characteristics                                     nulls   0.0%  unique 67
+Use of artificial intelligence (AI) by businesses or organiz nulls   0.0%  unique 20
+UOM                                                          nulls   0.0%  unique 1
+UOM_ID                                                       nulls   0.0%  unique 1
+SCALAR_FACTOR                                                nulls   0.0%  unique 1
+SCALAR_ID                                                    nulls   0.0%  unique 1
+VECTOR                                                       nulls   0.0%  unique 18760
+COORDINATE                                                   nulls   0.0%  unique 18760
+VALUE                                                        nulls  28.8%  unique 856
+STATUS                                                       nulls   0.0%  unique 7
+SYMBOL                                                       nulls 100.0%  unique 0
+TERMINATED                                                   nulls 100.0%  unique 0
+DECIMALS                                                     nulls   0.0%  unique 1
+
+STATUS counts
+STATUS
+A     7325
+..    2906
+F     2503
+C     1748
+B     1718
+E     1476
+D     1084
+Name: count, dtype: int64

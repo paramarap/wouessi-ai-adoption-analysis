@@ -6,7 +6,7 @@ if len(sys.argv) != 2:
     sys.exit(1)
 
 path = sys.argv[1]
-df = pd.read_csv(path, encoding="utf-8-sig", low_memory = False)
+df = pd.read_csv(path, encoding="utf-8-sig", low_memory=False)
 
 print("File:", path)
 print("Rows:", len(df))

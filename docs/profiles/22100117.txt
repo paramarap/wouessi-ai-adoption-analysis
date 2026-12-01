@@ -1,0 +1,32 @@
+File: data/raw/statcan/22100117.csv
+Rows: 6736
+Columns: 17
+
+Column summary
+REF_DATE                                                     nulls   0.0%  unique 3
+GEO                                                          nulls   0.0%  unique 1
+DGUID                                                        nulls   0.0%  unique 1
+North American Industry Classification System (NAICS)        nulls   0.0%  unique 106
+Size of enterprise                                           nulls   0.0%  unique 5
+Information and communication technologies (ICT) used        nulls   0.0%  unique 17
+UOM                                                          nulls   0.0%  unique 1
+UOM_ID                                                       nulls   0.0%  unique 1
+SCALAR_FACTOR                                                nulls   0.0%  unique 1
+SCALAR_ID                                                    nulls   0.0%  unique 1
+VECTOR                                                       nulls   0.0%  unique 2988
+COORDINATE                                                   nulls   0.0%  unique 2988
+VALUE                                                        nulls   0.7%  unique 884
+STATUS                                                       nulls   0.0%  unique 6
+SYMBOL                                                       nulls 100.0%  unique 0
+TERMINATED                                                   nulls  97.6%  unique 1
+DECIMALS                                                     nulls   0.0%  unique 1
+
+STATUS counts
+STATUS
+A    2814
+B    2030
+C    1490
+D     267
+E      86
+F      49
+Name: count, dtype: int64
