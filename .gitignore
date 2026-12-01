@@ -2,5 +2,5 @@
 __pycache__/
 .ipynb_checkpoints/
 *.duckdb
-data/raw/**/*.csv
-data/raw/**/*.zip
+data/raw/statcan/*.csv
+data/raw/canadabuys/*.csv
