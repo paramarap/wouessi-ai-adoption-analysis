@@ -16,10 +16,10 @@ The project uses public Canadian business and procurement data to inform practic
 ## Workflow
 
 1. Put original downloads in `data/raw/<source>/` without editing them.
-2. Profile and validate the files; record field definitions and quality rules in `docs/data_dictionary_template.md`.
+2. Profile and validate the files; record field definitions and quality rules in `docs/data_dictionary.md`.
 3. Use Python/pandas for reproducible cleaning and write outputs to `data/processed/`.
 4. Query local CSVs or processed tables with DuckDB SQL; no database server is required.
-5. Generate visualizations via exernal tools and consulting deliverables.
+5. Build visualizations from the processed tables and write the Draft Report and Final Strategy Report in reports/.
 
 Raw inputs are treated as immutable. Processed data and reports should be reproducible from the documented inputs and scripts.
 
@@ -48,10 +48,11 @@ The example path must exist on your machine. Raw data files are not tracked in G
 | `data/raw/` | Original, unmodified downloads; local only |
 | `data/processed/` | Reproducible cleaned tables |
 | `data/custom/` | Documented manually curated lookup tables |
-| `src/` | Small, reusable Python scripts |
-| `sql/` | DuckDB queries for exploration and aggregation |
 | `docs/` | Source notes, data dictionary, and project learnings |
 | `notebooks/` | Exploratory work; repeatable logic belongs in `src/` or `sql/` |
+| `reports/` | Visualizations and recommendations |
+| `src/` | Small, reusable Python scripts |
+| `sql/` | DuckDB queries for exploration and aggregation |
 
 ## Interpretation notes
 

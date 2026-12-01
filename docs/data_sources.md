@@ -65,13 +65,13 @@ Provenance log for every dataset used in this project. Raw files live in `data/r
 
 | Dataset | Files | Rows (all 3 years) | Dataset page |
 |---|---|---|---|
-| Tender notices | `*-TenderNotice-AvisAppelOffres_1.csv` | 18,293 | https://open.canada.ca/data/en/dataset/6abd20d4-7a1c-4b38-baa2-9525d0bb2fd2 |
+| Tender notices | `*-TenderNotice-AvisAppelOffres.csv` | 18,293 | https://open.canada.ca/data/en/dataset/6abd20d4-7a1c-4b38-baa2-9525d0bb2fd2 |
 | Award notices | `*-awardNotice-avisAttribution.csv` | 19,598 | https://open.canada.ca/data/en/dataset/a1acb126-9ce8-40a9-b889-5da2b1dd20cb |
 | Contract history | `*-contractHistory-contratsOctroyes.csv` | 15,814 | https://open.canada.ca/data/en/dataset/4fe645a1-ffcd-40c1-9385-2c771be956a4 |
 
 ---
 
-## 4. Not used but was considered
+## 3. Not used but was considered
 
 - Eurostat and OECD AI adoption tables (international benchmarks): Scope limited to Canadian data.
 - Canadian Business Counts (firm-count denominators): not downloaded.
