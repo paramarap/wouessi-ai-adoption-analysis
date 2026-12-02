@@ -21,4 +21,4 @@
 
 ### What I Built
 - Created some scripts in `notebooks/01_explore_statcan.ipynb` to analyze data in the 33101167.csv file from StatCan.
-- Drafted the start of the data dictionary (found in `docs/data_dictionary.md`) using findings from profiling the csv files and some scripts in my notebook
+- Drafted the start of the data dictionary (found in `docs/data_dictionary.md`) using findings from profiling the csv files and some scripts in my notebook.
