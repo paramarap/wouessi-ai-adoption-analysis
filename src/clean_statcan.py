@@ -1,6 +1,11 @@
 from pathlib import Path
 import pandas as pd
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
+RAW_STATCAN = REPO_ROOT / "data" / "raw" / "statcan"
+LABEL_MAP = REPO_ROOT / "data" / "custom" / "label_map.csv"
+PROCESSED = REPO_ROOT / "data" / "processed"
+
 STANDARD_COLS = {
     "REF_DATE",
     "GEO",
@@ -67,7 +72,7 @@ def load_statcan(path):
     return df
 
 
-def apply_label_map(df, map_path="data/custom/label_map.csv"):
+def apply_label_map(df, map_path=LABEL_MAP):
     """Replace old labels with the standard ones from the lookup file."""
     label_map = pd.read_csv(map_path)
     for col in ["answer", "group"]:
@@ -76,12 +81,27 @@ def apply_label_map(df, map_path="data/custom/label_map.csv"):
         df[col] = df[col].replace(mapping)
     return df
 
+TABLE_GROUPS = {
+    "ai_use": ["33100825", "33101004", "33101167"],
+    "ai_reasons": ["33100879", "33101046"],
+    "ai_plans": ["33100878", "33101045"],
+    "ai_barriers_2026": ["33101169"],
+    "ai_changes_2026": ["33101168"],
+    "ai_changes_2024": ["33100827"],
+}
+
+
+def build_group(table_ids):
+    """Load, stack and relabel one group of tables."""
+    frames = [load_statcan(RAW_STATCAN / f"{t}.csv") for t in table_ids]
+    df = pd.concat(frames, ignore_index=True)
+    return apply_label_map(df)
+
 
 if __name__ == "__main__":
-    tables = ["33100825", "33101004", "33101167"]
-    frames = [load_statcan(f"data/raw/statcan/{t}.csv") for t in tables]
-    ai_use = pd.concat(frames, ignore_index=True)
-    ai_use = apply_label_map(ai_use)
-    print(ai_use.shape)
-    print(ai_use["answer"].nunique(), ai_use["group"].nunique())
-    print(ai_use.head())
+    out_dir = PROCESSED
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for name, table_ids in TABLE_GROUPS.items():
+        df = build_group(table_ids)
+        df.to_csv(out_dir / f"{name}.csv", index=False)
+        print(name, df.shape, df["answer"].nunique(), df["group"].nunique())
