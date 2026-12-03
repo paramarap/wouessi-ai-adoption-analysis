@@ -81,6 +81,8 @@ def apply_label_map(df, map_path=LABEL_MAP):
         df[col] = df[col].replace(mapping)
     return df
 
+
+
 TABLE_GROUPS = {
     "ai_use": ["33100825", "33101004", "33101167"],
     "ai_reasons": ["33100879", "33101046"],
@@ -91,11 +93,34 @@ TABLE_GROUPS = {
 }
 
 
+WORDING_FIXES = [
+    ("(AI)application", "(AI) application"),
+    ("Type of AI application planned", "Type of artificial intelligence (AI) application planned"),
+    ("does not plan to use AI for", "does not plan to use artificial intelligence (AI) for"),
+    ("plans to use AI for", "plans to use artificial intelligence (AI) for"),
+    ("Use of AI by", "Use of artificial intelligence (AI) by"),
+]
+
+
+def fix_wording(df):
+    for old, new in WORDING_FIXES:
+        df["answer"] = df["answer"].str.replace(old, new, regex=False)
+    return df
+
+
 def build_group(table_ids):
-    """Load, stack and relabel one group of tables."""
     frames = [load_statcan(RAW_STATCAN / f"{t}.csv") for t in table_ids]
     df = pd.concat(frames, ignore_index=True)
+    df = fix_wording(df)
     return apply_label_map(df)
+
+
+def check_no_drift(df, name):
+    n_years = df["ref_date"].nunique()
+    for col in ["answer", "group"]:
+        years_per_label = df.groupby(col)["ref_date"].nunique()
+        bad = years_per_label[years_per_label < n_years]
+        assert bad.empty, f"{name}: label drift in {col}: {list(bad.index)}"
 
 
 if __name__ == "__main__":
@@ -103,5 +128,6 @@ if __name__ == "__main__":
     out_dir.mkdir(parents=True, exist_ok=True)
     for name, table_ids in TABLE_GROUPS.items():
         df = build_group(table_ids)
+        check_no_drift(df, name)
         df.to_csv(out_dir / f"{name}.csv", index=False)
         print(name, df.shape, df["answer"].nunique(), df["group"].nunique())
