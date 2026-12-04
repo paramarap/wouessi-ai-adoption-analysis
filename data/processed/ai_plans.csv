@@ -1,4 +1,4 @@
-table_id,ref_date,geo,group,answer,value,status
+table_id,ref_date,geo,business_group,answer,value,status
 33100878,2024,Canada,"North American Industry Classification System (NAICS), all industries","Yes, business plans to use artificial intelligence (AI) for producing goods or delivering services over the next 12 months",10.6,A
 33100878,2024,Canada,"North American Industry Classification System (NAICS), all industries","Type of artificial intelligence (AI) application planned to use, machine learning",18.8,B
 33100878,2024,Canada,"North American Industry Classification System (NAICS), all industries","Type of artificial intelligence (AI) application planned to use, natural language processing",15.4,B

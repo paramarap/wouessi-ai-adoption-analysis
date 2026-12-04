@@ -1,4 +1,4 @@
-table_id,ref_date,geo,group,answer,value,status
+table_id,ref_date,geo,business_group,answer,value,status
 33100827,2024,Canada,"North American Industry Classification System (NAICS), all industries",Trained current staff to use AI,38.5,B
 33100827,2024,Canada,"North American Industry Classification System (NAICS), all industries",Hired staff trained in AI,8.2,A
 33100827,2024,Canada,"North American Industry Classification System (NAICS), all industries",Purchased computing power or specialized equipment,16.5,B

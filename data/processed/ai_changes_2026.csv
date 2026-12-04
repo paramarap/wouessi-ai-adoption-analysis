@@ -1,4 +1,4 @@
-table_id,ref_date,geo,group,answer,value,status
+table_id,ref_date,geo,business_group,answer,value,status
 33101168,2026,Canada,"North American Industry Classification System (NAICS), all industries",Train existing employees,32.0,A
 33101168,2026,Canada,"North American Industry Classification System (NAICS), all industries",Train existing executives,21.6,A
 33101168,2026,Canada,"North American Industry Classification System (NAICS), all industries",Hire employees with AI-related skills,11.4,A

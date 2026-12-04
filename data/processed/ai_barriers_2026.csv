@@ -1,4 +1,4 @@
-table_id,ref_date,geo,group,answer,value,status
+table_id,ref_date,geo,business_group,answer,value,status
 33101169,2026,Canada,"North American Industry Classification System (NAICS), all industries",Cost,10.6,A
 33101169,2026,Canada,"North American Industry Classification System (NAICS), all industries",Lack of skilled workers,7.0,A
 33101169,2026,Canada,"North American Industry Classification System (NAICS), all industries",Data limitations,3.8,A

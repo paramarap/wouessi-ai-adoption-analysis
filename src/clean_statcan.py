@@ -48,7 +48,7 @@ def load_statcan(path):
         columns={
             "REF_DATE": "ref_date",
             "GEO": "geo",
-            "Business characteristics": "group",
+            "Business characteristics": "business_group",
             question_col: "answer",
             "VALUE": "value",
             "STATUS": "status",
@@ -56,14 +56,14 @@ def load_statcan(path):
     )
 
     # strip whitespace from the text in group and answer
-    for col in ["group", "answer"]:
+    for col in ["business_group", "answer"]:
         df[col] = df[col].astype("string").str.strip()
 
     # add a table_id column
     df["table_id"] = table_id
 
     # keep only these 7 columns
-    keep_cols = ["table_id", "ref_date", "geo", "group", "answer", "value", "status"]
+    keep_cols = ["table_id", "ref_date", "geo", "business_group", "answer", "value", "status"]
     df = df[keep_cols]
 
     # drop rows where value is empty
@@ -75,7 +75,7 @@ def load_statcan(path):
 def apply_label_map(df, map_path=LABEL_MAP):
     """Replace old labels with the standard ones from the lookup file."""
     label_map = pd.read_csv(map_path)
-    for col in ["answer", "group"]:
+    for col in ["answer", "business_group"]:
         rows = label_map[label_map["column"] == col]
         mapping = dict(zip(rows["raw_label"], rows["clean_label"]))
         df[col] = df[col].replace(mapping)
@@ -117,7 +117,7 @@ def build_group(table_ids):
 
 def check_no_drift(df, name):
     n_years = df["ref_date"].nunique()
-    for col in ["answer", "group"]:
+    for col in ["answer", "business_group"]:
         years_per_label = df.groupby(col)["ref_date"].nunique()
         bad = years_per_label[years_per_label < n_years]
         assert bad.empty, f"{name}: label drift in {col}: {list(bad.index)}"
@@ -130,4 +130,4 @@ if __name__ == "__main__":
         df = build_group(table_ids)
         check_no_drift(df, name)
         df.to_csv(out_dir / f"{name}.csv", index=False)
-        print(name, df.shape, df["answer"].nunique(), df["group"].nunique())
+        print(name, df.shape, df["answer"].nunique(), df["business_group"].nunique())

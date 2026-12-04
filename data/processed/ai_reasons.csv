@@ -1,4 +1,4 @@
-table_id,ref_date,geo,group,answer,value,status
+table_id,ref_date,geo,business_group,answer,value,status
 33100879,2024,Canada,"North American Industry Classification System (NAICS), all industries",Artificial intelligence (AI) is too expensive,6.1,A
 33100879,2024,Canada,"North American Industry Classification System (NAICS), all industries",Artificial intelligence (AI) is not a mature enough technology yet,8.8,A
 33100879,2024,Canada,"North American Industry Classification System (NAICS), all industries",Lack of knowledge on the capabilities of artificial intelligence (AI),9.3,A

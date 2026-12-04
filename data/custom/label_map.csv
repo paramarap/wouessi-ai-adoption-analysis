@@ -1,7 +1,7 @@
 column,raw_label,clean_label
 answer,"Type of AI application used, other","Type of AI application used, other type"
 answer,"Type of AI application used, virtual agents or chatbots","Type of AI application used, virtual agents or chat bots"
-group,"Majority ownership, LGBTQ2 people","Majority ownership, 2SLGBTQ+ people"
+business_group,"Majority ownership, LGBTQ2 people","Majority ownership, 2SLGBTQ+ people"
 answer,AI is not a mature enough technology yet,Artificial intelligence (AI) is not a mature enough technology yet
 answer,AI is not relevant to the goods produced or services delivered,Artificial intelligence (AI) is not relevant to the goods produced or services delivered
 answer,Lack of knowledge on the capabilities of AI,Lack of knowledge on the capabilities of artificial intelligence (AI)
