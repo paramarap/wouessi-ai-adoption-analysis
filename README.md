@@ -11,7 +11,6 @@ The project uses public Canadian business and procurement data to inform practic
 - **Statistics Canada:** business surveys on AI use, barriers, technology adoption, ICT, web presence, and online orders.
 - **CanadaBuys:** federal tender notices, award notices, and contract history for fiscal years 2024–25 through partial 2026–27.
 - Original downloads belong in `data/raw/`. They are intentionally excluded from Git; see [`docs/data_sources.md`](docs/data_sources.md) for provenance and coverage.
-- No cleaned or analysis-ready tables have been produced yet.
 
 ## Workflow
 

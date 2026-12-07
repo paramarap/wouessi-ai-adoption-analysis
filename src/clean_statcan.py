@@ -32,45 +32,53 @@ def load_statcan(path):
     # strip whitespace from column names
     df.columns = df.columns.str.strip()
 
-    # find the question column and assert there is exactly one
+    # find the question column(s): one question, or a question plus a scale
     question_cols = [
         col
         for col in df.columns
         if col not in STANDARD_COLS and col != "Business characteristics"
     ]
-    assert len(question_cols) == 1, (
-        f"{table_id}: expected 1 question column, found {len(question_cols)}"
+    assert len(question_cols) in (1, 2), (
+        f"{table_id}: expected 1 or 2 question columns, found {len(question_cols)}"
     )
-    question_col = question_cols[0]
 
-    # rename to ref_date, geo, group, answer, value, status
+    # rename to ref_date, geo, business_group, answer, value, status
     df = df.rename(
         columns={
             "REF_DATE": "ref_date",
             "GEO": "geo",
             "Business characteristics": "business_group",
-            question_col: "answer",
+            question_cols[0]: "answer",
             "VALUE": "value",
             "STATUS": "status",
         }
     )
 
-    # strip whitespace from the text in group and answer
+    # a second question column is a scale (extent, importance) -> level
+    if len(question_cols) == 2:
+        df = df.rename(columns={question_cols[1]: "level"})
+        df["level"] = df["level"].astype("string").str.rsplit(", ", n=1).str[-1]
+    else:
+        df["level"] = pd.NA
+
+    # strip whitespace from the text in business_group and answer
     for col in ["business_group", "answer"]:
         df[col] = df[col].astype("string").str.strip()
 
     # add a table_id column
     df["table_id"] = table_id
 
-    # keep only these 7 columns
-    keep_cols = ["table_id", "ref_date", "geo", "business_group", "answer", "value", "status"]
+    # keep only these 8 columns
+    keep_cols = [
+        "table_id", "ref_date", "geo", "business_group",
+        "answer", "level", "value", "status",
+    ]
     df = df[keep_cols]
 
     # drop rows where value is empty
     df = df.dropna(subset=["value"])
 
     return df
-
 
 def apply_label_map(df, map_path=LABEL_MAP):
     """Replace old labels with the standard ones from the lookup file."""
@@ -82,7 +90,6 @@ def apply_label_map(df, map_path=LABEL_MAP):
     return df
 
 
-
 TABLE_GROUPS = {
     "ai_use": ["33100825", "33101004", "33101167"],
     "ai_reasons": ["33100879", "33101046"],
@@ -90,7 +97,13 @@ TABLE_GROUPS = {
     "ai_barriers_2026": ["33101169"],
     "ai_changes_2026": ["33101168"],
     "ai_changes_2024": ["33100827"],
+    "tech_challenges_2024": ["33100823"],
+    "digital_investment_2025": ["33100997"],
+    "ai_impact_2024": ["33100826"],
 }
+
+# tables whose answer column holds "question, level" in one string
+SPLIT_ANSWER_LEVEL = {"ai_impact_2024"}
 
 
 WORDING_FIXES = [
@@ -114,6 +127,12 @@ def build_group(table_ids):
     df = fix_wording(df)
     return apply_label_map(df)
 
+def split_answer_level(df):
+    """Split 'question, level' answers into answer and level columns."""
+    parts = df["answer"].str.rsplit(", ", n=1, expand=True)
+    df["answer"] = parts[0]
+    df["level"] = parts[1]
+    return df
 
 def check_no_drift(df, name):
     n_years = df["ref_date"].nunique()
@@ -128,6 +147,9 @@ if __name__ == "__main__":
     out_dir.mkdir(parents=True, exist_ok=True)
     for name, table_ids in TABLE_GROUPS.items():
         df = build_group(table_ids)
+        if name in SPLIT_ANSWER_LEVEL:
+            df = split_answer_level(df)
         check_no_drift(df, name)
         df.to_csv(out_dir / f"{name}.csv", index=False)
-        print(name, df.shape, df["answer"].nunique(), df["business_group"].nunique())
+        print(name, df.shape, df["answer"].nunique(),
+              df["level"].nunique(), df["business_group"].nunique())
