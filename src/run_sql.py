@@ -13,9 +13,10 @@ if len(sys.argv) != 2:
 con = duckdb.connect()
 
 # every processed CSV becomes a table named after its file
-for csv_file in PROCESSED.glob("*.csv"):
+for data_file in sorted(PROCESSED.glob("*.csv")) + sorted(PROCESSED.glob("*.parquet")):
+    reader = "read_parquet" if data_file.suffix == ".parquet" else "read_csv_auto"
     con.execute(
-        f"CREATE VIEW {csv_file.stem} AS SELECT * FROM read_csv_auto('{csv_file}')"
+        f"CREATE VIEW {data_file.stem} AS SELECT * FROM {reader}('{data_file}')"
     )
 
 query = Path(sys.argv[1]).read_text()
