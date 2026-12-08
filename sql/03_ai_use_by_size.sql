@@ -1,3 +1,4 @@
+
 SELECT business_group,
        MAX(CASE WHEN ref_date = 2024 THEN value END) AS y2024,
        MAX(CASE WHEN ref_date = 2025 THEN value END) AS y2025,
