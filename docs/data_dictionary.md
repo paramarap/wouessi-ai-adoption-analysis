@@ -229,9 +229,28 @@ Each file is one fiscal year. 2026-27 is partial. Most columns come in English/F
 
 ---
 
-## 7. Open questions
+## 7. Custom tables (`data/custom/`)
+
+| File | Columns | Purpose |
+|---|---|---|
+| `label_map.csv` | column, raw_label, clean_label | Harmonizes StatCan labels across survey years |
+| `competitor_segments.csv` | supplier_key, display_name, segment, notes | Segment for the top federal digital services suppliers. `supplier_key` is the normalized name used in query 33 (lowercase, no punctuation, no Inc/Ltd/LLP). Segments assigned by the analyst from public company descriptions; "Unclassified" means not yet checked. |
+| `ai_use_case_scores.csv` | use_case_id, use_case, category, demand_score, fit_score, effort_score, risk_score, evidence, example_tools | Eight AI use cases scored 1 to 5. Scores are analyst judgments; `evidence` names the queries behind each demand score. Used by query 34. |
+
+---
+
+## 8. Open questions
 
 - Type-share denominator for the AI use tables is inferred, not documented (see 3.4).
-- Precision of `is_digital`: [fill in your 30-row check, e.g. "27 of 30"].
+- Precision of `is_digital`
 - Which group is missing from `ai_changes_2026` (66 groups instead of 67).
-- Award and contract cleaning rules (currency, zero values, amendments) to be set in the next step.
+- Nine of the top suppliers in `competitor_segments.csv` are still "Unclassified".
+
+## 9. Change log
+
+- 2026-12-01: first version, from profiling outputs and metadata.
+- 2026-12-02: confirmed F and `..` rows already have empty values. Label drift handled for `ai_use` and `ai_reasons`.
+- 2026-12-03: `ai_plans` drift handled with `fix_wording`. `group` renamed to `business_group`.
+- 2026-12-06: remaining CSBC tables cleaned (`level` column added). SDTIU cleaned into `digital_baseline`. Tenders cleaned into `tenders.parquet`.
+- 2026-12-07: awards and contract history cleaned into `awards.parquet` and `contracts.parquet`.
+- 2026-12-09: added custom tables `competitor_segments.csv` and `ai_use_case_scores.csv`.

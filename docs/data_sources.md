@@ -75,3 +75,23 @@ Provenance log for every dataset used in this project. Raw files live in `data/r
 
 - Eurostat and OECD AI adoption tables (international benchmarks): Scope limited to Canadian data.
 - Canadian Business Counts (firm-count denominators): not downloaded.
+
+---
+
+## Sources for the savings model assumptions (query 32)
+
+Checked 2026-12-09. These are published figures used as model inputs, not downloaded datasets.
+
+| Input | Conservative | Base | Optimistic | Source |
+|---|---|---|---|---|
+| Hours per proposal | 27 | 33 | 87.4 | Loopio, *2026 RFP Response Trends & Benchmarks* (SMB 27, average 33); AutogenAI proposal-writer survey (87.4, vendor survey) |
+| Hourly cost (CAD) | 34.62 | 45.67 | 72.12 | Job Bank, Toronto Region wages: technical writer median; information systems analyst median and high. Wages only, no benefits |
+| Share of proposal time saved by AI | 6% | 25% | 40% | Loopio 2026 (35 to 33 hours per RFP while 79% of teams used AI); Dell'Acqua et al. 2023, HBS Working Paper 24-013 (25.1% faster); Noy and Zhang 2023, *Science* (40% less time) |
+| Win rate | 15.5% | 31% | 39% | Loopio 2026 average win rate (39%); 3.2 bids per competed contract, US GAO data as reported by FedScanner, so 1 in 3.2 is about 31%; conservative is half that (assumption) |
+| Operating profit margin | 6.0% | 6.8% | 9.4% | Statistics Canada, *Software development and computer services* (computer systems design and related services, 2023, 2024 and 2021) |
+| AI tool cost (CAD per year) | 5,040 | 1,260 | 672 | OpenAI ChatGPT Business pricing (USD 20 per seat per month annual, 25 monthly, Premium 100), converted at 1.40 CAD per USD |
+| Bids per year | 9 | 26 | 52 | Computed: 103 open digital services RFPs in FY2025-26, 9 matching Wouessi themes; base and optimistic bid on 25% and 50% |
+| Contract value per year (CAD) | 259,685 | 706,640 | 706,640 | Computed: PSPC digital services contracts won through open bidding (73), value divided by contract years, p25 and median |
+
+Context: the Office of the Procurement Ombud found only one bid in 29% of open competitive federal processes reviewed (2018 to 2023), so competition for federal work is often thin.
+

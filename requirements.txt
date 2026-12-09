@@ -3,3 +3,4 @@ numpy
 duckdb
 jupyter
 pyarrow
+matplotlib
