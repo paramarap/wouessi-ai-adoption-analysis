@@ -2,8 +2,7 @@
 -- Purpose: scenario model of what AI-assisted proposal writing could save and earn for a
 --          firm like Wouessi. Low / base / high cases.
 -- Brief link: cost savings and profit estimate for the Final Strategy Report.
--- DATA inputs come from the cleaned tables. ASSUMPTIONS are placeholders: replace them with
--- sourced figures or clearly label them in the report. Nothing here is Wouessi's real data.
+-- Data inputs come from the cleaned tables.
 
 WITH data_inputs AS (
     SELECT

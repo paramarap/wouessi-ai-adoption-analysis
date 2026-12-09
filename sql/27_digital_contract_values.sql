@@ -2,7 +2,7 @@
 -- Purpose: typical value of PSPC contracts: digital services vs digital goods vs everything.
 -- Brief link: profit model input (average contract value), competitor benchmarking.
 -- Source: contracts (PSPC only). One row per contract (is_latest), real spend only (is_spend).
--- Use medians and percentiles: a few contracts are worth billions.
+-- Used medians and percentiles: a few contracts are worth billions.
 
 SELECT CASE WHEN is_digital AND is_services THEN '1. Digital services'
             WHEN is_digital THEN '2. Digital goods (licences, software)'

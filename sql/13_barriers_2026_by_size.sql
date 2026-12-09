@@ -2,7 +2,6 @@
 -- Purpose: 2026 barriers limiting AI use, compared across employee sizes.
 -- Brief link: SME barriers. Which barriers Wouessi's offer must address for small firms.
 -- Source: ai_barriers_2026. Base not documented (probably all businesses).
--- Do NOT put on the same chart as query 12 (different question and base).
 
 SELECT answer AS barrier,
        MAX(CASE WHEN business_group LIKE '%all employment sizes' THEN value END) AS all_sizes,
